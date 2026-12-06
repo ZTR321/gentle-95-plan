@@ -1,0 +1,11 @@
+{
+  "name": "gentle-95-plan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "162cm / 100斤 -> 95斤 小基数不挨饿健康轻盈计划（零依赖纯静态网站）",
+  "scripts": {
+    "test": "node --test tests/plan-engine.test.mjs",
+    "check": "node --check src/core/plan-engine.js && node --check src/data/plan-data.js && node --check src/app.js && npm test"
+  }
+}

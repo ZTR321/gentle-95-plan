@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <title>好好吃饭 · 42 天轻盈 95 计划</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true">🌿</span>
+        <span class="brand-name">42 天轻盈 95 计划</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#today-plan">今日任务</a>
+        <a href="#why-eat">拒绝节食</a>
+        <a href="#swaps">点餐攻略</a>
+        <a href="#weight">体重本</a>
+      </nav>
+      <div class="streak-pill" id="headerProgressPill" title="勾满 3 项即通关当天">
+        🏁 已通关 <strong id="headerCompletedNum">0</strong>/42 天
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- Hero 暖心寄语 + 基础指标 -->
+    <section class="hero-card">
+      <div class="hero-tag" id="heroGreeting">给正在读研、明年 6 月毕业的你 ✨</div>
+      <h1 class="hero-title" id="heroHeadline">42 天好好吃饭计划：不用挨饿，稳稳瘦到 95 斤</h1>
+      <blockquote class="hero-letter">
+        <p id="heroLetterText"></p>
+        <footer class="hero-signature" id="heroSignature"></footer>
+      </blockquote>
+      <div class="kpi-grid" id="healthKpiGrid" aria-label="专属健康基线"></div>
+    </section>
+
+    <!-- Section 1: 42 天逐日零动脑通关中心 -->
+    <section id="today-plan" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">42-DAY STEP-BY-STEP PLAN</span>
+          <h2 class="section-title">每天做什么？点开今天直接照做</h2>
+        </div>
+        <div class="start-date-control">
+          <label for="planStartDate">计划起点</label>
+          <input type="date" id="planStartDate" />
+          <button type="button" class="ghost-pill-btn" id="jumpTodayBtn">回到今天</button>
+        </div>
+      </div>
+
+      <!-- 42 天总进度条 & 周切换 + 7天格子 -->
+      <div class="card calendar-nav-card">
+        <div class="overview-bar">
+          <div class="overview-copy">
+            <strong>42 天通关总进度</strong>
+            <span id="overviewStatsText">已通关 0 / 42 天 · 连续坚持 0 天</span>
+          </div>
+          <button type="button" class="text-toggle-btn" id="toggleAll42Btn" aria-expanded="false">
+            展开全部 42 天进度墙 ▾
+          </button>
+        </div>
+        <div class="progress-bar-track overview-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="overviewProgressFill" style="width: 0%"></div>
+        </div>
+
+        <!-- 全部 42 天总览网格（可展开） -->
+        <div class="all-42-wall hidden" id="all42Wall" aria-label="42天总进度墙"></div>
+
+        <!-- 6 周切换条 -->
+        <div class="week-tabs" id="weekTabs" role="tablist" aria-label="选择第几周"></div>
+
+        <!-- 当前周阶段说明 -->
+        <div class="week-phase-banner" id="weekPhaseBanner">
+          <strong id="phaseBannerTitle"></strong>
+          <span class="phase-target-pill" id="phaseBannerTarget"></span>
+          <p id="phaseBannerFocus"></p>
+        </div>
+
+        <!-- 当周 7 天选择器 -->
+        <div class="week-days-grid" id="weekDaysGrid" role="tablist" aria-label="选择具体某一天"></div>
+      </div>
+
+      <!-- 选中某天的「零动脑全天行动卡」 -->
+      <div class="card day-action-card" id="dayActionCard">
+        <div class="day-card-header">
+          <div>
+            <div class="day-title-row">
+              <span class="day-badge" id="activeDayBadge">Day 1 / 42</span>
+              <span class="day-date-meta" id="activeDayDateMeta"></span>
+              <span class="soft-badge" id="activeModeBadge"></span>
+            </div>
+            <p class="day-encouragement" id="activeDayEncouragement"></p>
+          </div>
+          <label class="period-switch-pill" id="periodSwitchLabel">
+            <input type="checkbox" id="dayPeriodToggle" />
+            <span>🍵 今天在生理期（自动换温热餐+轻拉伸）</span>
+          </label>
+        </div>
+
+        <div class="special-note-banner hidden" id="activeSpecialNote"></div>
+
+        <!-- 当日热量与三大营养素条 -->
+        <div class="macro-row day-macros-bar">
+          <div class="macro-pill">
+            <span class="macro-label">今日食谱总热量</span>
+            <strong id="dayTotalKcal">1420 大卡</strong>
+          </div>
+          <div class="macro-pill">
+            <span class="macro-label">蛋白质（防掉发）</span>
+            <strong id="dayProtein">86 g</strong>
+          </div>
+          <div class="macro-pill">
+            <span class="macro-label">优质碳水（护脑力）</span>
+            <strong id="dayCarbs">162 g</strong>
+          </div>
+          <div class="macro-pill highlight-fat">
+            <span class="macro-label">好脂肪（护姨妈≥40g）</span>
+            <strong id="dayFat">44 g</strong>
+          </div>
+        </div>
+
+        <!-- 第一步：今天吃什么 -->
+        <div class="day-subblock">
+          <div class="subblock-head">
+            <h3>🍽️ 第一步 · 今天吃什么 <span class="subblock-tag" id="dayMealTag"></span></h3>
+            <span class="subblock-hint">食堂 / 便利店 / 宿舍直接照着买</span>
+          </div>
+          <div class="meal-items-grid" id="dayMealsGrid"></div>
+        </div>
+
+        <!-- 第二步：今天怎么动 -->
+        <div class="day-subblock">
+          <div class="subblock-head">
+            <h3>🧘‍♀️ 第二步 · 今天怎么动 <span class="subblock-tag workout-tag" id="dayWorkoutMeta"></span></h3>
+          </div>
+          <div class="workout-steps-box" id="dayWorkoutBox">
+            <div class="workout-steps-title" id="dayWorkoutTitle"></div>
+            <ol class="workout-steps-list" id="dayWorkoutStepsList"></ol>
+          </div>
+        </div>
+
+        <!-- 第三步：今日打卡 + 喝水 + 一键汇报 -->
+        <div class="day-subblock">
+          <div class="subblock-head">
+            <h3>✅ 第三步 · 今日 5 项小打卡 &amp; 喝水</h3>
+            <span class="progress-ratio-chip" id="dayCheckinRatio">0 / 5</span>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="dayCheckinProgressFill" style="width: 0%"></div>
+          </div>
+
+          <div class="two-col-grid inner-checkin-grid">
+            <div>
+              <ul class="checklist" id="dailyChecklist"></ul>
+              <div class="celebrate-banner hidden" id="celebrateBanner">
+                🎉 太棒啦！这一天 5/5 全满星通关，快点右边复制汇报炫耀一下吧～
+              </div>
+            </div>
+
+            <div class="water-share-panel">
+              <div class="water-box">
+                <div class="card-header-row compact-row">
+                  <div>
+                    <h4 class="mini-title">今日 8 杯温水</h4>
+                    <p class="card-sub">每杯约 225ml，点满 8 杯自动勾选喝水项</p>
+                  </div>
+                  <span class="water-counter"><strong id="waterMlText">0</strong> / 1800 ml</span>
+                </div>
+                <div class="water-cups-grid" id="waterCupsGrid" role="group" aria-label="每日喝水杯数"></div>
+              </div>
+
+              <div class="share-box">
+                <h4 class="mini-title">一键发给督促官报备 💌</h4>
+                <pre class="share-preview" id="sharePreview"></pre>
+                <button type="button" class="primary-btn" id="copyReportBtn">
+                  复制 Day 1 打卡汇报发给他
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 上一天 / 下一天 快捷翻页 -->
+        <div class="day-pager">
+          <button type="button" class="pager-btn" id="prevDayBtn">← 看前一天</button>
+          <span class="pager-status" id="pagerStatus">Day 1 / 42</span>
+          <button type="button" class="pager-btn" id="nextDayBtn">提前看明天 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 温柔反节食科普 + 生理期三阶段 -->
+    <section id="why-eat" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">BODY FIRST</span>
+          <h2 class="section-title">为什么千万别靠「不吃东西」瘦这 5 斤？</h2>
+        </div>
+      </div>
+
+      <div class="card comparison-card">
+        <p class="lead-note">
+          162cm / 100 斤（50kg）的基础代谢大约是 <strong>1237 大卡</strong>——哪怕一整天躺在宿舍不动，大脑、心跳和内分泌也需要这么多能量。长期吃不够这个数，最先被身体牺牲的就是<strong>头发、写论文的脑力、皮肤光泽和大姨妈</strong>。
+        </p>
+        <div class="comparison-list" id="comparisonList"></div>
+      </div>
+
+      <div class="cycle-grid" id="periodCycleGrid"></div>
+    </section>
+
+    <!-- Section 3: 食堂 / 外卖 / 奶茶 / 火锅速查指南 -->
+    <section id="swaps" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">CAMPUS &amp; HANGOUT GUIDE</span>
+          <h2 class="section-title">食堂 · 外卖 · 奶茶 · 火锅不长胖替换指南</h2>
+        </div>
+      </div>
+      <div class="card swaps-card">
+        <p class="card-sub swaps-intro">不想严格照每天食谱吃、或者和室友聚餐/馋奶茶时，直接按下面替换，照样稳瘦不内疚：</p>
+        <div class="swaps-grid" id="takeoutSwapsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: 体重趋势记录本 -->
+    <section id="weight" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">PROGRESS JOURNAL</span>
+          <h2 class="section-title">100 斤 → 95 斤温柔记录本</h2>
+        </div>
+      </div>
+
+      <div class="two-col-grid weight-layout">
+        <div class="card weight-form-card">
+          <h3 class="card-title">记一次早起空腹体重</h3>
+          <p class="card-sub">每周日早上空腹记一次（或每周 2 次）看大趋势就好，数据只存在你自己的手机里。</p>
+
+          <form id="weightForm" class="weight-form" novalidate>
+            <div class="form-row">
+              <label for="weightDate">日期</label>
+              <input type="date" id="weightDate" required />
+            </div>
+            <div class="form-row">
+              <label for="weightValue">早起体重（斤）</label>
+              <input type="number" id="weightValue" step="0.1" min="70" max="180" placeholder="例如 99.4" required />
+            </div>
+            <div class="form-row checkbox-row">
+              <label class="inline-check">
+                <input type="checkbox" id="weightPeriodFlag" />
+                <span>今天处于生理期前后（系统自动过滤水肿波动）</span>
+              </label>
+            </div>
+            <div class="form-row">
+              <label for="weightNote">今日小记录（可选）</label>
+              <input type="text" id="weightNote" maxlength="60" placeholder="比如：第一周结束 / 昨晚睡得很香" />
+            </div>
+            <p class="form-error hidden" id="weightFormError" role="alert"></p>
+            <button type="submit" class="primary-btn">保存记录</button>
+          </form>
+        </div>
+
+        <div class="card weight-chart-card">
+          <div class="weight-stats-bar">
+            <div class="w-stat">
+              <span>最近体重</span>
+              <strong id="latestWeightDisplay">100.0 斤</strong>
+            </div>
+            <div class="w-stat">
+              <span>近 7 次均重</span>
+              <strong id="avgWeightDisplay">100.0 斤</strong>
+            </div>
+            <div class="w-stat">
+              <span>距 95 斤进度</span>
+              <strong id="progressPctDisplay">0%</strong>
+            </div>
+          </div>
+
+          <div class="trend-message-box" id="trendMessageBox"></div>
+          <div class="chart-wrap" id="weightChartWrap" aria-label="体重趋势折线图"></div>
+
+          <div class="history-wrap">
+            <div class="history-head">
+              <span>最近记录</span>
+              <span class="history-hint">同日期保存会自动更新</span>
+            </div>
+            <ul class="weight-history-list" id="weightHistoryList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>🌿 42 天慢慢变轻盈，更要一直健康、元气、顺顺利利写完论文美美毕业。</p>
+      <p class="footer-sub">本计划面向 162cm / 100 斤健康成年女性小基数温和塑形，不构成医疗诊断；如有持续闭经或身体不适请及时就医。</p>
+    </div>
+  </footer>
+
+  <!-- 手机端底部快捷导航 -->
+  <nav class="mobile-bottom-nav" aria-label="手机端快捷导航">
+    <a href="#today-plan"><span>📅</span><small>今日任务</small></a>
+    <a href="#why-eat"><span>🌿</span><small>科普</small></a>
+    <a href="#swaps"><span>🧋</span><small>点餐指南</small></a>
+    <a href="#weight"><span>📈</span><small>体重本</small></a>
+  </nav>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

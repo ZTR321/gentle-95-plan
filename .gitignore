@@ -1,0 +1,6 @@
+.DS_Store
+.edgeone/
+.netlify/
+dist/
+node_modules/
+*.log
